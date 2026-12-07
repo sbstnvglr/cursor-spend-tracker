@@ -1,0 +1,63 @@
+{
+  "name": "cursor-spend-tracker",
+  "displayName": "Cursor Spend Tracker",
+  "description": "Shows your Cursor on-demand spending in the status bar",
+  "version": "1.0.0",
+  "icon": "images/icon128.png",
+  "author": "Sebastian Vogler (https://github.com/sbstnvglr)",
+  "publisher": "sbstnvglr",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sbstnvglr/cursor-spend-tracker"
+  },
+  "homepage": "https://github.com/sbstnvglr/cursor-spend-tracker",
+  "bugs": {
+    "url": "https://github.com/sbstnvglr/cursor-spend-tracker/issues"
+  },
+  "engines": { "vscode": "^1.101.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Cursor Spend Tracker",
+      "properties": {
+        "cursorSpendTracker.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 300,
+          "description": "How often to refresh usage data (in seconds)"
+        },
+        "cursorSpendTracker.costlyRequestThreshold": {
+          "type": "number",
+          "default": 2.0,
+          "description": "Threshold in USD for a costly request (for alerts and tracking)"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "cursorSpendTracker.refresh",
+        "title": "Cursor Spend: Refresh Now"
+      },
+      {
+        "command": "cursorSpendTracker.openDashboard",
+        "title": "Cursor Spend: Open Dashboard"
+      },
+      {
+        "command": "cursorSpendTracker.setSessionCookie",
+        "title": "Cursor Spend: Set Session Cookie"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.101.0",
+    "typescript": "^5.8.3"
+  }
+}
